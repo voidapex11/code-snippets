@@ -247,11 +247,12 @@ alias la='ls -A'
 alias lh='ls -lh'
 alias lah='ls -lah'
 alias bw='npx bw'
-alias bat='batcat'
+alias open='xdg-open'
+[ -f /usr/bin/bat ] || alias bat='batcat'
 # alias nvim='docker exec -it --workdir $(pwd) nvchad nvim -c "cd $(pwd)"'
 alias less='less -R'
-alias fd='fdfind'
-alias eza='eza --icons=automatic'
+[ -f /usr/bin/fd ] || alias fd='fdfind'
+alias eza='eza --icons=auto'
 export PATH="$PATH:/snap/bin"
 alias ls='eza'
 #alias apt='nala'
@@ -263,12 +264,25 @@ if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#999'
 fi
 
+if [ -f /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
+  source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+fi
+
+if [ -f /share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+  source /share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+
+if [ -f /share/zsh/plugins/zsh-autocomplete ]; then
+  source /share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+fi
 # enable command-not-found if installed
 if [ -f /etc/zsh_command_not_found ]; then
     . /etc/zsh_command_not_found
 fi
 
-
+if [ -f /usr/share/doc/find-the-command/ftc.zsh ]; then
+    source /usr/share/doc/find-the-command/ftc.zsh
+fi
 
 export PATH=$PATH:/opt/gradle/gradle-8.12/bin
 
@@ -307,4 +321,8 @@ eval "$(starship init zsh)"
 
 eval "$(zoxide init zsh)"
 
+eval "$(uv generate-shell-completion zsh)"
+eval "$(rustup completions zsh)"
 # fastfetch
+
+. "$HOME/.local/share/../bin/env"
